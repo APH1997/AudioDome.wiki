@@ -66,3 +66,4 @@
 
 * `user_id` references `users` table
 * `song_id` references `songs` table
+* `song_id` and `user_id` are unique combinations 

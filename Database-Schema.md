@@ -8,57 +8,61 @@
 |------------------|-----------|---------------------------|
 | id               | integer   | not null, primary key     |
 | first_name       | string    | not null,                 |
-| last_name        | string    | not null, indexed, unique |
-| username         | string    | not null,                 |
-| email            | string    | not null, indexed, unique |
+| last_name        | string    | not null                  |
+| username         | string    | not null, unique          |
+| email            | string    | not null, unique          |
 | hashed_password  | string    | not null,                 |
+| bio              | string    | not null,                 |
+| profile_image    | string    | not null,                 |
 
 ## `songs`
 
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | integer   | not null, primary key |
-| content     | string    | not null              |
-| userId      | integer   | not null, foreign key |
+| title       | string    | not null              |
+| artist      | integer   | not null              |
+| aws_song_url| string    | not null              |
+| uploader_id | integer   | not null, foreign Key |
 | created_at  | datetime  | not null              |
 | updated-at  | datetime  | not null              |
 
-* `userId` references `users` table
+* `uploader_id` references `users` table
 
 ## `playlists`
 
 | column name   | data type | details               |
 |---------------|-----------|-----------------------|
 | id            | integer   | not null, primary key |
-| content       | string    | not null              |
-| userId        | integer   | not null, foreign key |
-| fauxCommentId | integer   | not null, foreign key |
+| user_id       | string    | not null, foreign Key |
+| name          | integer   | not null              |
+| playlist_image| integer   | not null              |
 | created_at    | datetime  | not null              |
 | updated-at    | datetime  | not null              |
 
-* `userId` references `users` table
-* `fauxCommentId` references `fauxcomments` table
+* `user_id` references `users` table
 
 ## `playlist_songs`
 
 | column name   | data type | details                        |
 |---------------|-----------|--------------------------------|
 | id            | integer   | not null, primary key          |
-| userId        | integer   | not null, indexed, foreign key |
-| fauxTweetId   | integer   | indexed, foreign key           |
-| fauxCommentId | integer   | indexed, foreign key           |
+| song_id       | integer   | not null, foreign key          |
+| Playlist_id   | integer   | not null, foreign key          |
+
+* `song_id` references `songs` table
+* `playlist_id` references `playlists` table
+
 
 ## `song_likes`
 
 | column name   | data type | details                        |
 |---------------|-----------|--------------------------------|
 | id            | integer   | not null, primary key          |
-| userId        | integer   | not null, indexed, foreign key |
-| fauxTweetId   | integer   | indexed, foreign key           |
-| fauxCommentId | integer   | indexed, foreign key           |
+| song_id       | integer   | not null, foreign key          |
+| user_id       | integer   | not null, foreign key          |
 
 
 
-* `userId` references `users` table
-* `fauxTweetId` references `fauxtweets` table
-* `fauxCommentId` references `fauxcomments` table
+* `user_id` references `users` table
+* `song_id` references `songs` table

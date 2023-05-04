@@ -49,3 +49,26 @@ Updating Songs
 Delete Songs
 	1. On profile page if you have songs on your page
 		a. There should be a dropdown where it should give you the option to delete the song
+
+
+-------------------------------------------------------------------------------------------------------------
+Playlist
+
+Create Playlist
+	1. On the navbar I would like there to be a button that allows brings me to /playlist page
+		a. On successful creation of playlist it should bring me to the playlist
+		b. On invalid data it the website would give me validation errors and allow us to make any    		    correction needed
+
+Reading Playlist
+	1. On click of any playlist, the song should play.
+		a. On completion of the song it should play next song on Playlist if there is any
+
+Updating Playlist
+	1. On profile page if you have songs on your page
+		a.
+		b. You should be able change the playlist image / description
+
+Delete Songs
+	1. On profile page if you have playlists on your page
+		a. There should be a dropdown where it should give you the option to delete the playlist
+***
